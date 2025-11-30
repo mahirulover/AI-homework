@@ -1,0 +1,130 @@
+import random
+from datetime import datetime, timedelta
+import matplotlib.pyplot as plt
+
+# ===============================
+# 星座判斷
+# ===============================
+def get_zodiac(month, day):
+    if (month == 3 and day >= 21) or (month == 4 and day <= 19):
+        return "牡羊座 ♈"
+    elif (month == 4 and day >= 20) or (month == 5 and day <= 20):
+        return "金牛座 ♉"
+    elif (month == 5 and day >= 21) or (month == 6 and day <= 21):
+        return "雙子座 ♊"
+    elif (month == 6 and day >= 22) or (month == 7 and day <= 22):
+        return "巨蟹座 ♋"
+    elif (month == 7 and day >= 23) or (month == 8 and day <= 22):
+        return "獅子座 ♌"
+    elif (month == 8 and day >= 23) or (month == 9 and day <= 22):
+        return "處女座 ♍"
+    elif (month == 9 and day >= 23) or (month == 10 and day <= 23):
+        return "天秤座 ♎"
+    elif (month == 10 and day >= 24) or (month == 11 and day <= 22):
+        return "天蠍座 ♏"
+    elif (month == 11 and day >= 23) or (month == 12 and day <= 21):
+        return "射手座 ♐"
+    elif (month == 12 and day >= 22) or (month == 1 and day <= 19):
+        return "摩羯座 ♑"
+    elif (month == 1 and day >= 20) or (month == 2 and day <= 18):
+        return "水瓶座 ♒"
+    elif (month == 2 and day >= 19) or (month == 3 and day <= 20):
+        return "雙魚座 ♓"
+
+# ===============================
+# 運勢資料庫（多段文案隨機組合）
+# ===============================
+love_fortune = [
+    "感情運勢上升，有可能收到意外的關心 💖",
+    "今天適合主動一點，能讓關係更進展 🌹",
+    "愛情氣氛平穩，保持耐心會有好結果 ☁️"
+]
+
+work_fortune = [
+    "工作效率大爆發，適合完成重要任務 💼",
+    "可能遇到挑戰，但冷靜處理就能化解 🔧",
+    "適合學習新技能，成長速度加快 📚"
+]
+
+money_fortune = [
+    "小有偏財運，可以考慮小額抽獎或優惠 🪙",
+    "財務需謹慎，不建議大筆花費 💸",
+    "收入穩定，適合做簡單理財規劃 📈"
+]
+
+# 顏色、整體運勢
+lucky_colors = ["紅色 ❤️", "藍色 💙", "黃色 💛", "綠色 💚", "紫色 💜", "白色 🤍", "黑色 🖤"]
+overall_fortune = [
+    "今天整體運勢佳，適合展開新計畫 ✨",
+    "心情輕鬆愉快，是順利的一天 😊",
+    "稍有雜亂，但保持節奏就沒問題 🌿"
+]
+
+# ===============================
+# 7 天運勢記錄（以數字表示 1-5 分）
+# ===============================
+history = []   # 每天一筆 1~5 分的數字
+
+def fortune_score():
+    """隨機產生 1~5 分，代表當日運勢等級"""
+    return random.randint(1, 5)
+
+def plot_history(history):
+    """繪出最近 7 天運勢折線圖"""
+    days = [f"D-{6-i}" for i in range(len(history))]
+
+    plt.figure(figsize=(8, 4))
+    plt.plot(days, history, marker="o")
+    plt.title("最近 7 天運勢走向 🌟")
+    plt.xlabel("天數")
+    plt.ylabel("運勢分數 (1~5)")
+    plt.ylim(1, 5)
+    plt.grid(True)
+    plt.show()
+
+# ===============================
+# 使用者輸入
+# ===============================
+month = int(input("請輸入出生月份 (1-12)："))
+day = int(input("請輸入出生日期 (1-31)："))
+
+zodiac = get_zodiac(month, day)
+
+# 今天日期 + 星期
+today = datetime.now()
+weekdays = ["一", "二", "三", "四", "五", "六", "日"]
+weekday_str = weekdays[today.weekday()]
+
+# ===============================
+# 生成今日運勢
+# ===============================
+lucky_number = random.randint(1, 99)
+lucky_color = random.choice(lucky_colors)
+
+love = random.choice(love_fortune)
+work = random.choice(work_fortune)
+money = random.choice(money_fortune)
+overall = random.choice(overall_fortune)
+
+# 存入今天的運勢分數
+history.append(fortune_score())
+history = history[-7:]   # 保留最近 7 天
+
+# ===============================
+# 輸出結果
+# ===============================
+print("\n🎉 今日星座運勢預報 🎉")
+print(f"📅 日期：{today.strftime('%Y-%m-%d')}（星期{weekday_str}）\n")
+print(f"你的星座是：{zodiac}")
+print(f"🍀 幸運數字：{lucky_number}")
+print(f"🎨 幸運顏色：{lucky_color}\n")
+
+print("❤️ 愛情運：", love)
+print("💼 事業運：", work)
+print("💰 財運：", money)
+print("🔮 整體運勢：", overall)
+
+# ===============================
+# 顯示 7 天運勢折線圖
+# ===============================
+plot_history(history)
